@@ -1,0 +1,29 @@
+name: agio_maya
+version: 0.0.1
+label: agio Maya
+description: |
+  Maya package for agio platform
+icon: 'maya/maya.png'
+tags:
+  - maya
+
+urls:
+  source_url: "https://github.com/agio-band/agio-maya.git"
+  home_page: ""
+  documentation: ""
+  bug_tracker: "https://github.com/agio-band/agio-maya/issues"
+
+required_packages: []
+
+plugins:
+  - label: Maya
+    implementations:
+      - module: plugins/apps/maya_application.py
+        label: Maya
+
+
+callbacks:
+  - app_groups:
+      - maya
+    modules:
+      - callbacks/on_app_started.py
