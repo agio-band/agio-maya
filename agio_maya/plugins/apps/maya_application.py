@@ -1,7 +1,10 @@
 import os
+import shutil
+import subprocess
 from pathlib import Path
 
 from agio.core.plugins import base_app_launcher_plugin as bp
+from agio.tools import packaging_tools as pt
 
 
 class MayaApplicationPlugin(bp.DccApplicationPlugin):
@@ -35,6 +38,16 @@ class MayaApplicationPlugin(bp.DccApplicationPlugin):
             'MAYA_DISABLE_CIP': '1',
             'PYTHONPATH': py_path,
         }
+
+    def get_executable_path(self, install_dir: str|Path, version: str, **kwargs) -> str:
+        if kwargs.pop('_for_venv', False):
+            mayapy =  self._add_executable_extension(Path(install_dir, 'bin', 'mayapy'))
+            version = pt.get_python_version(mayapy)
+            uv_path = shutil.which('uv')
+            all_versions = pt.get_available_python_versions(uv_path, versions_only=True)
+            venv_version = pt.find_best_available_version(None, f'~={version}', all_versions)
+            return venv_version
+        return None
 
 
 class MayaApplicationShellPlugin(MayaApplicationPlugin):
