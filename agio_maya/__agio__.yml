@@ -1,5 +1,4 @@
 name: agio_maya
-version: 0.0.1
 label: agio Maya
 description: |
   Maya package for agio platform
@@ -9,8 +8,8 @@ tags:
 
 urls:
   source_url: "https://github.com/agio-band/agio-maya.git"
-  home_page: ""
-  documentation: ""
+  home_page: "https://github.com/agio-band/agio-maya"
+  documentation: "https://github.com/agio-band/agio-maya"
   bug_tracker: "https://github.com/agio-band/agio-maya/issues"
 
 required_packages: []
