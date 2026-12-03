@@ -31,10 +31,6 @@ class MayaApplicationPlugin(bp.DccApplicationPlugin):
         py_path = os.pathsep.join([x for x in [lib_dir, *py_paths.split(os.pathsep)] if x.strip()])
         return {
             'MAYA_NO_HOME': '1',
-            # ADPClientService (Autodesk telemetry) outlives the app process:
-            # the console supervisor waits for the whole descendant tree,
-            # so the app console would hang for ~a minute after exit
-            # (and holds open if the orphan exits with a non-zero code)
             'MAYA_DISABLE_CIP': '1',
             'PYTHONPATH': py_path,
         }
@@ -44,8 +40,7 @@ class MayaApplicationPlugin(bp.DccApplicationPlugin):
             mayapy =  self._add_executable_extension(Path(install_dir, 'bin', 'mayapy'))
             version = pt.get_python_version(mayapy)
             uv_path = shutil.which('uv')
-            all_versions = pt.get_available_python_versions(uv_path, versions_only=True)
-            venv_version = pt.find_best_available_version(None, f'~={version}', all_versions)
+            venv_version = pt.get_closest_version(uv_path, version)
             return venv_version
         return None
 
